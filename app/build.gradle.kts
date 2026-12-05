@@ -13,6 +13,16 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
+defaultConfig {
+    applicationId = "com.example.agendavocal"
+    minSdk = 24
+    targetSdk = 34
+    versionCode = 1
+    versionName = "1.0"
+    
+    // AJOUTER CES LIGNES ICI :
+    signingConfig = signingConfigs.getByName("debug")
+}
     }
 
     buildFeatures {
