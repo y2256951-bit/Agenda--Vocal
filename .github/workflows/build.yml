@@ -13,16 +13,20 @@ jobs:
         with:
           gradle-version: 8.7
           
-      - name: Build Release APK
-        run: gradle assembleRelease
+      - name: Build Debug APK
+        run: gradle assembleDebug
 
-      - name: Align and Sign APK
+      # On cherche le fichier APK généré où qu'il soit et on le signe
+      - name: Sign APK
         run: |
-          BUILD_TOOLS_DIR=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)
-          $BUILD_TOOLS_DIR/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app-aligned.apk
-          $BUILD_TOOLS_DIR/apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android --key-pass pass:android --out app-final.apk app-aligned.apk
+          # Trouver le fichier APK généré
+          APK_PATH=$(find app/build/outputs/apk -name "*.apk" | head -n 1)
+          echo "Fichier APK trouvé : $APK_PATH"
+          
+          # Signer l'APK avec la clé de debug d'Android
+          $ANDROID_HOME/build-tools/34.0.0/apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android --key-pass pass:android --out app-signed.apk "$APK_PATH"
 
       - uses: actions/upload-artifact@v4
         with:
           name: app-signed
-          path: app-final.apk
+          path: app-signed.apk
