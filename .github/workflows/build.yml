@@ -16,17 +16,7 @@ jobs:
       - name: Build Debug APK
         run: gradle assembleDebug
 
-      # On cherche le fichier APK généré où qu'il soit et on le signe
-      - name: Sign APK
-        run: |
-          # Trouver le fichier APK généré
-          APK_PATH=$(find app/build/outputs/apk -name "*.apk" | head -n 1)
-          echo "Fichier APK trouvé : $APK_PATH"
-          
-          # Signer l'APK avec la clé de debug d'Android
-          $ANDROID_HOME/build-tools/34.0.0/apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android --key-pass pass:android --out app-signed.apk "$APK_PATH"
-
       - uses: actions/upload-artifact@v4
         with:
-          name: app-signed
-          path: app-signed.apk
+          name: AgendaVocal-Final
+          path: app/build/outputs/apk/debug/app-debug.apk
